@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AliExpress Image Saver | Chrome Extension for Product Images</title>
+  <meta name="description" content="Learn practical ways to collect AliExpress product images for research and store work, and install the AliExpress Image Saver Chrome extension from the Chrome Web Store." />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --brand:#2563eb;
+      --brand-dark:#1d4ed8;
+      --max:1140px;
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.7;
+    }
+
+    img{max-width:100%;display:block}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    .wrap{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:0 20px;
+    }
+
+    header{
+      background:#fff;
+      border-bottom:1px solid var(--line);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .topbar{
+      min-height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand{
+      font-size:22px;
+      font-weight:700;
+      color:var(--text);
+    }
+
+    nav{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    nav a{
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    .hero{
+      padding:56px 0 34px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.05fr 0.95fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:999px;
+      background:#e8f0ff;
+      color:var(--brand-dark);
+      font-size:13px;
+      font-weight:700;
+      margin-bottom:16px;
+    }
+
+    h1,h2,h3{
+      margin-top:0;
+      line-height:1.2;
+    }
+
+    h1{
+      font-size:46px;
+      margin-bottom:16px;
+    }
+
+    h2{
+      font-size:32px;
+      margin-bottom:10px;
+    }
+
+    h3{
+      font-size:21px;
+      margin-bottom:10px;
+    }
+
+    .lead{
+      font-size:18px;
+      color:var(--muted);
+      max-width:650px;
+      margin-bottom:24px;
+    }
+
+    .actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 18px;
+      border-radius:12px;
+      font-weight:700;
+      border:1px solid transparent;
+      transition:.2s ease;
+    }
+
+    .btn-primary{
+      background:var(--brand);
+      color:#fff;
+    }
+
+    .btn-primary:hover{
+      background:var(--brand-dark);
+      text-decoration:none;
+    }
+
+    .btn-secondary{
+      background:#fff;
+      color:var(--text);
+      border-color:var(--line);
+    }
+
+    .btn-secondary:hover{
+      border-color:#cfd5dd;
+      text-decoration:none;
+    }
+
+    .hero-note{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:0 10px 26px rgba(15,23,42,.05);
+    }
+
+    .preview-img{
+      width:100%;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+    }
+
+    section{
+      padding:26px 0;
+    }
+
+    .section-copy{
+      color:var(--muted);
+      max-width:790px;
+      margin-bottom:24px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .feature p,
+    .step p,
+    .info p,
+    .guide p{
+      color:var(--muted);
+      margin:0;
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .step-num{
+      width:36px;
+      height:36px;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:#e8f0ff;
+      color:var(--brand-dark);
+      font-weight:700;
+      margin-bottom:14px;
+    }
+
+    .install-box{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:18px;
+      align-items:center;
+    }
+
+    .info-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .checklist{
+      padding-left:18px;
+      margin:0;
+      color:var(--muted);
+    }
+
+    .checklist li{
+      margin-bottom:8px;
+    }
+
+    .guide-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .guide h3{
+      margin-bottom:12px;
+    }
+
+    .guide p{
+      margin-bottom:14px;
+    }
+
+    footer{
+      margin-top:26px;
+      background:#fff;
+      border-top:1px solid var(--line);
+      padding:28px 0 40px;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:18px;
+      align-items:center;
+    }
+
+    .footer-links{
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .small{
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    @media (max-width: 920px){
+      .hero-grid,
+      .grid-3,
+      .steps,
+      .install-box,
+      .info-grid,
+      .guide-grid,
+      .footer-grid{
+        grid-template-columns:1fr;
+      }
+
+      .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+        padding:14px 0;
+      }
+
+      h1{font-size:34px}
+      h2{font-size:28px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">AliExpress Image Saver</div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#guide">Guide</a>
+        <a href="#install">Install</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Chrome extension for product image workflows</div>
+          <h1>Collect AliExpress product images with a simpler Chrome workflow</h1>
+          <p class="lead">
+            This page explains a practical image workflow for ecommerce sellers and product researchers. You can review how people handle product images for store work, then install the AliExpress Image Saver Chrome extension from the Chrome Web Store.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/aliexpress-image-download/clhjbkeakmannhalcigjgfnbmdfekkon?pli=1" target="_blank" rel="noopener noreferrer">Install Chrome Extension</a>
+            <a class="btn btn-secondary" href="#guide">Read the Guide</a>
+          </div>
+
+          <p class="hero-note">Designed for Chrome on desktop browsers.</p>
+        </div>
+
+        <div class="card">
+          <img src="tool-preview.png" alt="AliExpress Image Saver extension preview" class="preview-img" />
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>What this extension helps with</h2>
+        <p class="section-copy">
+          Product image work often becomes repetitive during research, store setup, and listing review. A focused browser workflow can make that process easier to manage.
+        </p>
+
+        <div class="grid-3">
+          <div class="card feature">
+            <h3>Faster product research</h3>
+            <p>
+              Collect the product visuals you need while comparing listings and reviewing items for your store.
+            </p>
+          </div>
+
+          <div class="card feature">
+            <h3>Less repetitive work</h3>
+            <p>
+              Keep your image workflow simple when you move across many product pages in one session.
+            </p>
+          </div>
+
+          <div class="card feature">
+            <h3>Better store preparation</h3>
+            <p>
+              Use product visuals for listing review, store planning, ad prep, and content organization.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <div class="wrap">
+        <h2>How the workflow works</h2>
+        <p class="section-copy">
+          The process is straightforward. Review product pages, decide which visuals matter, and keep your materials organized for later use.
+        </p>
+
+        <div class="steps">
+          <div class="card step">
+            <div class="step-num">1</div>
+            <h3>Browse product pages</h3>
+            <p>
+              Open AliExpress listings you want to review for research, comparison, or store preparation.
+            </p>
+          </div>
+
+          <div class="card step">
+            <div class="step-num">2</div>
+            <h3>Select the images you need</h3>
+            <p>
+              Choose the product visuals that fit your listing analysis, content planning, or store setup work.
+            </p>
+          </div>
+
+          <div class="card step">
+            <div class="step-num">3</div>
+            <h3>Organize the material</h3>
+            <p>
+              Keep product visuals in order so your next steps are easier when you build listings or review products.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide">
+      <div class="wrap">
+        <h2>Guide: handling AliExpress product images for ecommerce work</h2>
+        <p class="section-copy">
+          This guide is here so the page gives useful information on its own. It explains common image-handling needs for ecommerce users and why a browser extension can fit that workflow.
+        </p>
+
+        <div class="guide-grid">
+          <div class="card guide">
+            <h3>Why product images matter</h3>
+            <p>
+              Product images are often the first thing sellers review when they compare listings. Clear visuals help with product selection, page planning, content testing, and store organization. When a seller looks at many listings in one session, image handling becomes part of the core workflow rather than an extra task.
+            </p>
+            <p>
+              The problem is usually not one page. The problem is scale. A seller may review many products, compare image sets, note differences in presentation, and collect references for later work. That is why people look for a smoother way to handle product visuals inside the browser they already use every day.
+            </p>
+          </div>
+
+          <div class="card guide">
+            <h3>What manual image work looks like</h3>
+            <p>
+              Many people start with a fully manual process. They open a listing, review the gallery, save images one by one, rename files, and sort everything into folders. That can work for a small number of items, but it gets slow when the workload grows.
+            </p>
+            <p>
+              Manual work also creates inconsistency. Files end up in different places, naming is uneven, and the process takes longer every time a seller returns to research. A cleaner workflow helps keep the task repeatable.
+            </p>
+          </div>
+
+          <div class="card guide">
+            <h3>Who usually needs this kind of workflow</h3>
+            <p>
+              Dropshipping sellers often need product visuals for listing review and store planning. Product researchers need them when comparing offers and building shortlists. Ecommerce teams may also want a simple way to keep reference material organized before they write content or prepare ads.
+            </p>
+            <p>
+              In all of these cases, the goal is the same. Save time, reduce repetitive steps, and make product research easier to manage.
+            </p>
+          </div>
+
+          <div class="card guide">
+            <h3>Why a Chrome extension can help</h3>
+            <p>
+              A browser extension fits naturally into the research flow because the work already happens in Chrome. Instead of moving between many disconnected steps, the user can stay in the browser while reviewing listings and handling product visuals.
+            </p>
+            <p>
+              That keeps the workflow close to the product page itself. For many users, that means fewer interruptions and a more consistent process from research to organization.
+            </p>
+          </div>
+
+          <div class="card guide">
+            <h3>Practical ways sellers use product visuals</h3>
+            <p>
+              Some people collect visuals to compare suppliers. Some use them while drafting store layouts or reviewing how a product might be presented. Others keep them as research references before writing product descriptions or preparing ad creatives.
+            </p>
+            <p>
+              The details change from one seller to another, but the need for a steady image-handling process stays the same.
+            </p>
+          </div>
+
+          <div class="card guide">
+            <h3>Choosing the right workflow</h3>
+            <p>
+              A good workflow should be simple, clear, and easy to repeat. It should help the user move from browsing to organizing without adding extra confusion. The best setup is usually the one that saves time while keeping product research easy to manage.
+            </p>
+            <p>
+              If you want a Chrome-based option, you can install the AliExpress Image Saver extension from the Chrome Web Store below.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <div class="card install-box">
+          <div>
+            <h2>Install the Chrome extension</h2>
+            <p class="section-copy" style="margin-bottom:16px;">
+              Ready to try the Chrome-based workflow? Open the Chrome Web Store listing and install the AliExpress Image Saver extension there.
+            </p>
+            <div class="actions" style="margin-bottom:0;">
+              <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/aliexpress-image-download/clhjbkeakmannhalcigjgfnbmdfekkon?pli=1" target="_blank" rel="noopener noreferrer">Install Chrome Extension</a>
+            </div>
+          </div>
+
+          <div class="info">
+            <ul class="checklist">
+              <li>Clear access path through the Chrome Web Store</li>
+              <li>Works with Chrome on desktop browsers</li>
+              <li>Useful for product research and store workflows</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <h2>About this site</h2>
+        <p class="section-copy">
+          This site gives an overview of the AliExpress Image Saver extension, explains common product-image workflows, and links to the official Chrome Web Store listing for installation.
+        </p>
+
+        <div class="info-grid">
+          <div class="card info">
+            <h3>Who it is for</h3>
+            <p>
+              This site is intended for ecommerce sellers, product researchers, and store builders who work with AliExpress product listings.
+            </p>
+          </div>
+
+          <div class="card info">
+            <h3>Site details</h3>
+            <p><strong>Site name:</strong> AliExpress Image Saver</p>
+            <p><strong>Privacy:</strong> <a href="privacy.html">View Privacy Policy</a></p>
+            <p><strong>Contact:</strong> <a href="mailto:downloadtools.us@gmail.com">downloadtools.us@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div class="small">© 2026 AliExpress Image Saver. All rights reserved.</div>
+      <div class="footer-links small">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:downloadtools.us@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
